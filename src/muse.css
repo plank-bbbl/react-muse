@@ -1,0 +1,154 @@
+/* react-muse —— 第三方 UI 库，模仿 Muse 的温暖圆润聊天风格（非官方，与 Meta 无关）
+   引入方式：import "react-muse/style.css"，再用 <ThemeProvider> 包住应用。 */
+
+.rm-theme {
+  --rm-bg: #fdf6ec;
+  --rm-surface: #fffdf8;
+  --rm-surface-2: #fbeedd;
+  --rm-text: #3d2c29;
+  --rm-muted: #9a7b72;
+  --rm-accent: #ff7a59;
+  --rm-accent-2: #ffb199;
+  --rm-accent-soft: #ffe3d6;
+  --rm-on-accent: #fff8f2;
+  --rm-border: #f3ddc9;
+  --rm-bubble-me: linear-gradient(135deg, #ff8a66, #ff6f91);
+  --rm-bubble-other: #ffffff;
+  --rm-shadow: 0 6px 24px rgba(214, 130, 90, 0.14), 0 2px 6px rgba(214, 130, 90, 0.08);
+  --rm-radius: 20px;
+  --rm-font: ui-rounded, "SF Pro Rounded", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-family: var(--rm-font);
+  color: var(--rm-text);
+  background: var(--rm-bg);
+}
+.rm-theme[data-rm-theme="dark"] {
+  --rm-bg: #241a1c;
+  --rm-surface: #322326;
+  --rm-surface-2: #3d2b2e;
+  --rm-text: #f7e8e0;
+  --rm-muted: #c4a49b;
+  --rm-accent: #ff8a66;
+  --rm-accent-2: #ffb199;
+  --rm-accent-soft: #4a2f2c;
+  --rm-on-accent: #fff8f2;
+  --rm-border: #4d3638;
+  --rm-bubble-other: #3a2a2d;
+  --rm-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.rm-theme *, .rm-theme *::before, .rm-theme *::after { box-sizing: border-box; }
+
+/* ---------- Avatar ---------- */
+.rm-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; flex: none; overflow: hidden; user-select: none;
+  background: linear-gradient(135deg, var(--rm-accent-2), var(--rm-accent));
+  color: var(--rm-on-accent); font-weight: 700;
+  box-shadow: 0 3px 10px rgba(255, 122, 89, 0.35);
+}
+.rm-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rm-avatar--breathing { animation: rm-breathe 2.6s ease-in-out infinite; }
+@keyframes rm-breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 3px 10px rgba(255,122,89,.35); }
+  50% { transform: scale(1.06); box-shadow: 0 5px 18px rgba(255,122,89,.55); }
+}
+
+/* ---------- ChatBubble ---------- */
+.rm-bubble-row { display: flex; gap: 10px; align-items: flex-end; margin: 6px 0; animation: rm-pop .28s cubic-bezier(.34,1.56,.64,1); }
+.rm-bubble-row--me { flex-direction: row-reverse; }
+@keyframes rm-pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.rm-bubble {
+  max-width: min(78%, 560px); padding: 11px 16px; line-height: 1.55;
+  font-size: 15px; word-break: break-word; white-space: pre-wrap;
+  border-radius: var(--rm-radius); box-shadow: var(--rm-shadow);
+}
+.rm-bubble--other { background: var(--rm-bubble-other); border: 1px solid var(--rm-border); border-bottom-left-radius: 6px; }
+.rm-bubble--me { background: var(--rm-bubble-me); color: var(--rm-on-accent); border-bottom-right-radius: 6px; }
+.rm-bubble-meta { font-size: 11px; color: var(--rm-muted); margin-top: 4px; }
+.rm-bubble-row--me .rm-bubble-meta { text-align: right; }
+
+/* ---------- TypingIndicator ---------- */
+.rm-typing { display: inline-flex; gap: 5px; align-items: center; padding: 14px 18px;
+  background: var(--rm-bubble-other); border: 1px solid var(--rm-border);
+  border-radius: var(--rm-radius); border-bottom-left-radius: 6px; box-shadow: var(--rm-shadow); }
+.rm-typing span { width: 8px; height: 8px; border-radius: 50%; background: var(--rm-accent);
+  animation: rm-typing-bounce 1.2s ease-in-out infinite; }
+.rm-typing span:nth-child(2) { animation-delay: .15s; background: var(--rm-accent-2); }
+.rm-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes rm-typing-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+/* ---------- OptionPills ---------- */
+.rm-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.rm-option {
+  font: inherit; font-size: 14px; cursor: pointer; padding: 8px 16px;
+  border-radius: 999px; border: 1.5px dashed var(--rm-accent);
+  background: var(--rm-surface); color: var(--rm-text);
+  transition: transform .15s, background .15s, border-style .15s;
+}
+.rm-option:hover { background: var(--rm-accent-soft); transform: translateY(-1px); }
+.rm-option:active { transform: scale(.96); }
+.rm-option--selected { border-style: solid; background: var(--rm-accent); color: var(--rm-on-accent); }
+.rm-option:disabled { opacity: .45; cursor: default; transform: none; }
+
+/* ---------- Card ---------- */
+.rm-card { background: var(--rm-surface); border: 1px solid var(--rm-border);
+  border-radius: calc(var(--rm-radius) + 6px); box-shadow: var(--rm-shadow); padding: 18px; }
+.rm-card-title { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+.rm-card-desc { font-size: 13.5px; color: var(--rm-muted); line-height: 1.6; margin: 0; }
+
+/* ---------- Button ---------- */
+.rm-btn {
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  padding: 10px 22px; border-radius: 999px; border: none;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.rm-btn:active { transform: scale(.96); }
+.rm-btn:disabled { opacity: .45; cursor: default; }
+.rm-btn--primary { background: var(--rm-bubble-me); color: var(--rm-on-accent);
+  box-shadow: 0 6px 16px rgba(255, 111, 145, 0.35); }
+.rm-btn--primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(255,111,145,.45); }
+.rm-btn--soft { background: var(--rm-accent-soft); color: var(--rm-text); }
+.rm-btn--ghost { background: transparent; color: var(--rm-muted); border: 1.5px solid var(--rm-border); }
+
+/* ---------- Composer ---------- */
+.rm-composer { display: flex; align-items: flex-end; gap: 8px; padding: 10px;
+  background: var(--rm-surface); border: 1.5px solid var(--rm-border);
+  border-radius: 26px; box-shadow: var(--rm-shadow);
+  transition: border-color .2s, box-shadow .2s; }
+.rm-composer:focus-within { border-color: var(--rm-accent-2);
+  box-shadow: 0 8px 28px rgba(255, 122, 89, 0.22); }
+.rm-composer textarea {
+  flex: 1; font: inherit; font-size: 15px; line-height: 1.5; resize: none;
+  border: none; outline: none; background: transparent; color: var(--rm-text);
+  padding: 6px 8px; max-height: 140px;
+}
+.rm-composer textarea::placeholder { color: var(--rm-muted); }
+.rm-composer-send {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--rm-bubble-me); color: var(--rm-on-accent); font-size: 17px;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 5px 14px rgba(255, 111, 145, 0.4); transition: transform .15s, opacity .15s;
+}
+.rm-composer-send:hover:not(:disabled) { transform: scale(1.08) rotate(-6deg); }
+.rm-composer-send:disabled { opacity: .35; cursor: default; box-shadow: none; }
+
+/* ---------- VoiceWave ---------- */
+.rm-voice { display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  padding: 10px 16px; border-radius: var(--rm-radius); border: 1px solid var(--rm-border);
+  background: var(--rm-bubble-other); box-shadow: var(--rm-shadow); font: inherit; color: var(--rm-text); }
+.rm-voice--me { background: var(--rm-bubble-me); color: var(--rm-on-accent); border: none; }
+.rm-voice-bars { display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+.rm-voice-bars i { width: 3.5px; border-radius: 3px; background: currentColor; opacity: .75; }
+.rm-voice--playing .rm-voice-bars i { animation: rm-wave .9s ease-in-out infinite; opacity: 1; }
+@keyframes rm-wave { 0%, 100% { transform: scaleY(.55); } 50% { transform: scaleY(1.25); } }
+.rm-voice-time { font-size: 12.5px; opacity: .85; font-variant-numeric: tabular-nums; }
+
+/* ---------- ReactionBadge ---------- */
+.rm-reaction { position: relative; display: inline-block; }
+.rm-reaction-badge {
+  position: absolute; right: -8px; bottom: -10px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--rm-surface); border: 1px solid var(--rm-border);
+  border-radius: 999px; padding: 2px 8px; font-size: 13px; line-height: 1.4;
+  box-shadow: var(--rm-shadow); animation: rm-pop .3s cubic-bezier(.34,1.56,.64,1);
+}
+.rm-reaction-badge small { font-size: 11px; color: var(--rm-muted); }

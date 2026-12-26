@@ -1,0 +1,31 @@
+{
+  "name": "react-muse",
+  "version": "0.1.0",
+  "description": "第三方 React UI 组件库，模仿 Muse 的温暖圆润聊天风格（非官方，与 Meta 无关）",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./style.css": "./dist/style.css"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "bun build ./src/index.ts --target=browser --external react --external react-dom --outdir ./dist && cp src/muse.css dist/style.css && ./node_modules/.bin/tsc --emitDeclarationOnly --declaration --outDir dist-types-tmp -p tsconfig.json && cp -r dist-types-tmp/* dist/ && rm -rf dist-types-tmp",
+    "typecheck": "./node_modules/.bin/tsc --noEmit -p tsconfig.json && ./node_modules/.bin/tsc --noEmit -p examples/demo/tsconfig.json",
+    "build:demo": "bun build ./examples/demo/main.tsx --target=browser --minify --outfile ./examples/demo/dist/main.js && cp examples/demo/index.html examples/demo/dist/index.html && cp src/muse.css examples/demo/dist/style.css",
+    "dev:demo": "bun run build:demo && bun x serve examples/demo/dist"
+  },
+  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/plank-bbbl/react-muse.git" },
+  "homepage": "https://plank-bbbl.github.io/react-muse/",
+  "keywords": ["react", "ui", "chat", "muse", "components"]
+}
